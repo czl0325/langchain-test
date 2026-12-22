@@ -1,3 +1,26 @@
+"""
+Demo：RedisChatMessageHistory —— 用 Redis 持久化聊天历史
+
+【功能】
+  演示把聊天历史保存到 Redis（而非内存），实现跨进程、可持久化的记忆；
+  提供一个 while 循环交互问答，输入 quit/exit/q 退出，每轮对话历史都写入 Redis。
+
+【知识点】
+  1. RedisChatMessageHistory：基于 Redis 存储聊天消息的历史类，重启程序后记忆仍在
+  2. REDIS_URL = "redis://localhost:6380"：Redis 连接地址（注意端口是 6380）
+  3. Redis.from_url(..., db=10)：直接操作 Redis 客户端，db=10 指定数据库
+  4. 按 session_id 懒加载历史：store 字典缓存每个会话的 RedisChatMessageHistory 对象
+  5. 交互式循环：input() 读取用户问题，q/quit/exit 结束对话
+  6. redis_client.save()：触发 Redis 数据落盘（RDB 持久化）
+
+【应用】
+  生产环境聊天历史必须持久化到数据库/缓存，Redis 因高性能常用于会话存储；
+  相比内存方案，重启不丢数据、支持多实例共享会话。
+
+【运行前提】
+  需本机启动 Ollama 并拉取 qwen3:8b 模型；需启动 Redis 服务并监听 6380 端口。
+"""
+
 # 消息保存在内存中
 
 from langchain_ollama import ChatOllama

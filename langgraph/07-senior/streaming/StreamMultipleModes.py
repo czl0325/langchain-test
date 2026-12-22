@@ -1,3 +1,26 @@
+"""
+Demo：多种流式模式对比（values / updates / 混合 / debug）
+
+【功能】
+  演示一个三节点图（think → respond → reflect）的四种流式模式：
+  依次用 values、updates、["updates","values"] 混合、debug 模式打印执行过程，全面对比输出格式。
+
+【知识点】
+  1. stream_mode="values"：每步完整状态快照
+  2. stream_mode="updates"：每步增量更新
+  3. stream_mode=["updates", "values"]：同时请求多种模式，产出 (mode, data) 元组
+  4. stream_mode="debug"：调试模式，含节点输入、时间戳等详细信息
+  5. 三节点图：think 生成步骤、respond 生成答案与置信度、reflect 反思评估
+  6. 状态字段逐步累积（steps、answer、confidence）
+
+【应用】
+  不同流式模式服务于不同需求：values 看全貌、updates 看增量、debug 排查问题；
+  掌握多模式能灵活满足 UI 展示与调试需求。
+
+【运行前提】
+  需安装 langgraph；无需连接模型或外部服务。
+"""
+
 from typing import TypedDict
 from datetime import datetime
 

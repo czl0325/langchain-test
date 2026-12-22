@@ -1,3 +1,27 @@
+"""
+Demo：智能体工具选择 —— 天气比较（约束参数用原文城市名）
+
+【功能】
+  演示创建一个天气助手 Agent：通过精心的 system_prompt 约束模型行为——
+  调用 get_weather 时必须使用用户原文的城市名（不翻译、不替换），
+  并对“London 和 Chicago 哪个更热”这类多城市问题分别查工具后比较。
+
+【知识点】
+  1. create_agent + 单工具：把 get_weather 工具交给智能体自主调用
+  2. 工具描述的作用：在函数 docstring 中强调“使用用户原文城市名，不要翻译替换”
+  3. system_prompt 工程：明确规则（原文城市名、多城市分别查询再比较），引导模型正确用工具
+  4. 多轮工具调用：一个问题触发多次工具调用（查两个城市），再汇总比较
+  5. agent.invoke({"input": ...})：调用智能体；result["messages"][-1].content 取最终答案
+  6. 提示词约束的重要性：大模型的翻译/替换倾向会通过提示词显式约束来纠正
+
+【应用】
+  展示如何用提示词工程约束 Agent 的工具调用行为，
+  解决实际应用中“模型擅自改写参数导致工具调用失败”的常见问题。
+
+【运行前提】
+  需本机启动 Ollama 并拉取 qwen3:8b 模型；需安装 httpx、python-dotenv；需在 .env 配置 WEATHER_APIKEY。
+"""
+
 from dotenv import load_dotenv
 from langchain_ollama import ChatOllama
 from langchain.agents import create_agent

@@ -1,3 +1,29 @@
+"""
+Demo：LangChain 接入 MCP 工具 + Agent 交互式对话
+
+【功能】
+  演示完整的 LangChain + MCP 集成：从 mcp.json 读取服务器配置，
+  用 MultiServerMCPClient 加载 MCP 工具，交给 create_agent 创建智能体，
+  启动交互式对话循环，让模型自主调用 MCP 工具（如抓取网页、查天气）回答用户问题。
+
+【知识点】
+  1. MultiServerMCPClient：LangChain 的 MCP 适配器，可同时连接多个 MCP 服务器并汇总工具
+  2. load_server：读取 mcp.json 中的 mcpServer 配置（服务器地址、传输方式等）
+  3. await mcp_client.get_tools()：异步获取所有 MCP 工具列表
+  4. create_agent(model, tools, system_prompt)：用工具创建智能体，系统提示规定何时用哪个工具
+  5. await agent.ainvoke({"messages": [...]})：异步调用智能体，处理多轮工具决策
+  6. 交互式循环：input() 读取输入，quit 退出，try/except 处理异常与 KeyboardInterrupt
+  7. 对比 stdio 客户端：本例由配置文件驱动、面向 Agent，更接近生产用法
+
+【应用】
+  这是 MCP 与 LangChain Agent 结合的完整范例：
+  通过配置灵活接入外部工具，让智能体具备联网、查天气等真实能力。
+
+【运行前提】
+  需安装 langchain-mcp-adapters、langchain-ollama 等；需启动 Ollama 并拉取 qwen3:8b；
+  需同目录准备 mcp.json（配置 mcpServer 及对应 MCP 服务）。
+"""
+
 import json
 import asyncio
 import os

@@ -1,3 +1,26 @@
+"""
+Demo：定义一个调用真实天气 API 的工具（get_weather）
+
+【功能】
+  演示把 OpenWeatherMap 天气查询封装成一个 @tool 工具：
+  内置中文城市名到英文名的映射，用 httpx 请求 API，密钥从环境变量读取。
+  文件末尾的直接调用示例已被注释，主要用于被其他 demo（如 LLMQueryWeatherDemo）导入。
+
+【知识点】
+  1. @tool 定义工具：函数文档字符串作为工具描述，供模型理解
+  2. CITY_NAME_MAP：中文城市名 → 英文名的映射，解决模型传中文城市时 API 不识别的问题
+  3. httpx.get(url, params=..., timeout=60)：带超时参数的 HTTP 请求（避免无限等待）
+  4. os.getenv("WEATHER_APIKEY")：密钥从环境变量读取，不硬编码
+  5. load_dotenv：加载 .env 配置文件
+  6. units="metric"（公制单位）、lang="zh-cn"（中文描述）：API 参数配置
+
+【应用】
+  这是“把外部 API 包装成工具”的典型范例，是 Agent 获取实时数据（天气、股价等）的基础。
+
+【运行前提】
+  需安装 httpx、python-dotenv；需在 .env 中配置 WEATHER_APIKEY（到 openweathermap.org 申请）。
+"""
+
 import httpx
 import json
 import os

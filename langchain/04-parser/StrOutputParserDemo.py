@@ -1,3 +1,24 @@
+"""
+Demo：StrOutputParser 基础用法（解析模型输出为纯文本）
+
+【功能】
+  演示用 StrOutputParser 把模型返回的 AIMessage 提取为纯字符串，
+  对比 JsonOutputParser，理解最常用、最简单的输出解析器。
+
+【知识点】
+  1. StrOutputParser：把 AIMessage 的 content 提取为纯字符串（str）
+  2. parser.invoke(result1)：对模型响应执行解析，得到干净的文本
+  3. 对比：result1.content 是模型原始内容，result2 是解析后的字符串
+  4. 在 LCEL 链中的角色：model | StrOutputParser 是链末尾最常见的收尾组件
+
+【应用】
+  绝大多数只需要文本答案的场景（问答、摘要、翻译）都用 StrOutputParser 收尾；
+  它是 LCEL 链中出场率最高的输出解析器。
+
+【运行前提】
+  需本机启动 Ollama 并拉取 qwen3:8b 模型。
+"""
+
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama

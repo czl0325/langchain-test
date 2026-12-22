@@ -1,3 +1,25 @@
+"""
+Demo：文本向量化并写入 Redis 向量库（add_texts）
+
+【功能】
+  演示把三段英文文本向量化后写入 Redis 向量库：
+  先打印每段文本的向量信息，再用内容哈希作稳定 ID，增量写入（已存在的跳过）。
+
+【知识点】
+  1. embed_documents：批量文本向量化，打印向量长度与前 5 维，直观观察向量
+  2. RedisConfig：index_name、redis_url、HNSW 索引算法、embedding_dimensions=768
+  3. 稳定 ID + 增量写入：get_by_ids 查已存在，只写新增，避免重复（幂等）
+  4. add_texts(texts, ids, metadatas)：直接添加文本（内部自动向量化），区别于 add_documents
+  5. metadata：附加元数据（seg_id），检索时可一起返回
+
+【应用】
+  这是 RAG 的“索引构建”环节：把文本向量化存入向量数据库供后续检索；
+  增量写入策略保证可重复运行、不产生重复数据。
+
+【运行前提】
+  需本机启动 Ollama 并拉取 embeddinggemma-2:440m；需启动 Redis 监听 6380 端口；需安装 langchain-redis。
+"""
+
 import hashlib
 
 from langchain_ollama import OllamaEmbeddings

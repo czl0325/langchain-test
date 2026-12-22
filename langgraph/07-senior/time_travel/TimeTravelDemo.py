@@ -1,3 +1,27 @@
+"""
+Demo：时间旅行（Time Travel）—— 查看历史状态并分叉重跑
+
+【功能】
+  演示时间旅行：先运行一个四节点“写故事”图并查看历史检查点，
+  然后选中某个历史状态、用 update_state 修改其中的角色（改成“会飞的龙”），
+  从该状态分叉重新执行，得到不同的故事结局。
+
+【知识点】
+  1. InMemorySaver + thread_id：保存检查点，uuid 生成唯一线程
+  2. get_state_history(config)：列出所有历史检查点（每个节点执行后一个）
+  3. state.next / state.values / state.config：查看检查点的下一节点、状态值、配置
+  4. update_state(state2.config, values={...})：从历史状态修改数据，返回一个新配置
+  5. app.invoke(None, config=new_config)：从修改后的历史状态分叉继续执行
+  6. 时间旅行：回到过去某点、改变数据、重跑出不同结果
+
+【应用】
+  时间旅行用于“假设分析”、纠错重跑、A/B 对比不同决策分支，
+  是 LangGraph 检查点机制的高级特性，适合需要回溯和探索的 AI 应用。
+
+【运行前提】
+  需安装 langgraph；无需连接模型或外部服务。
+"""
+
 from typing import TypedDict
 import uuid
 from langgraph.checkpoint.memory import InMemorySaver

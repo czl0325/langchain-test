@@ -1,3 +1,28 @@
+"""
+Demo：ReAct 智能体 —— 电商商品搜索 + 库存查询
+
+【功能】
+  演示用 create_agent 创建一个遵循 ReAct（推理+行动）模式的电商助手：
+  定义 search_products（搜索商品）和 check_inventory（查库存）两个工具，
+  用户问“最受欢迎的无线耳机并查库存”时，智能体自主推理、依次调用工具、汇总答案。
+
+【知识点】
+  1. create_agent(model, tools, system_prompt)：LangChain 创建智能体的高层 API
+  2. ReAct 模式：Reasoning（推理）→ Acting（调用工具）→ Observation（观察结果）→ 循环
+  3. @tool 工具定义：search_products 按热度排序返回商品，check_inventory 查库存状态
+  4. system_prompt 中明确 ReAct 步骤，引导模型“先推理、再选工具、基于结果继续推理”
+  5. 模拟数据库：PRODUCT_DATABASE（商品）、INVENTORY_DATABASE（库存）用字典模拟
+  6. agent.invoke({"messages": [...]})：调用智能体，返回含完整消息历史的字典
+  7. result['messages'][-1].content：取最后一条消息作为最终答案
+
+【应用】
+  Agent 是让大模型“自主决策、调用工具完成任务”的核心形态，
+  电商客服、智能助手、复杂任务编排都基于此；本例是理解 Agent 工作机制的完整范例。
+
+【运行前提】
+  需本机启动 Ollama 并拉取 qwen3:8b 模型（需支持工具调用）。
+"""
+
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_ollama import ChatOllama

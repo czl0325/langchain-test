@@ -1,3 +1,26 @@
+"""
+Demo：从 START 出发的条件边 —— 交互式意图路由
+
+【功能】
+  演示在 START 处用条件边按用户输入分派到不同处理节点：
+  输入含 hello/hi 走 greeting，含 bye/exit 走 farewell，其他走 question；
+  用 while 循环持续交互，输入 quit 退出。
+
+【知识点】
+  1. add_conditional_edges(START, route_input, mapping)：从入口就按输入路由
+  2. route_input：对用户文本做关键词判断，返回分支键
+  3. 三个处理节点：各自返回不同的 response 和 node_visited（标记走了哪条分支）
+  4. 交互式循环：input() 读取输入，quit 退出，体会图对不同输入的响应
+  5. node_visited 字段：便于观察本次输入被路由到哪个节点
+
+【应用】
+  这是“意图识别 + 分流”的典型模式，是对话机器人、客服系统的常见架构；
+  展示了条件边在入口处按用户输入动态选路的用法。
+
+【运行前提】
+  需安装 langgraph；无需连接模型；运行时按提示输入文本即可。
+"""
+
 from langgraph.graph import StateGraph, START, END
 from typing import TypedDict
 

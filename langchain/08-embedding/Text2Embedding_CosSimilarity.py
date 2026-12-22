@@ -1,3 +1,25 @@
+"""
+Demo：文本向量化与余弦相似度计算
+
+【功能】
+  演示把三段文本转成向量，并两两计算余弦相似度，
+  直观展示语义相近的文本（“苹果水果”）相似度高于语义不同的文本（“苹果手机”）。
+
+【知识点】
+  1. OllamaEmbeddings：调用本地 Ollama 的嵌入模型（embeddinggemma-2:440m）把文本转向量
+  2. embed_documents(texts)：批量把文本列表转成向量列表
+  3. 余弦相似度：cos(a,b) = a·b / (|a||b|)，衡量两个向量方向接近程度，取值 [-1,1]
+  4. numpy 实现：np.dot 点积、np.linalg.norm 求模长
+  5. 语义检索基础：向量相似度是 RAG、语义搜索判断相关性的核心
+
+【应用】
+  文本相似度用于语义搜索、去重、聚类、推荐等；
+  理解“文本→向量→相似度”是掌握 RAG 检索环节的关键基础。
+
+【运行前提】
+  需本机启动 Ollama 并拉取 embeddinggemma-2:440m 嵌入模型；需安装 numpy。
+"""
+
 from langchain_ollama import OllamaEmbeddings
 import numpy as np
 

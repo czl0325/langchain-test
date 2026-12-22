@@ -1,3 +1,31 @@
+"""
+Demo：完整 RAG 链 —— 文档加载、切分、向量化、检索、生成
+
+【功能】
+  演示 RAG（检索增强生成）的完整端到端流程：
+  加载 Word 文档 → 切分 → 向量化存入 Redis → 构建 retriever →
+  用提示词模板把检索到的上下文和问题组合 → 交给大模型生成答案。
+  用户问“0026和0034各是什么意思”，模型基于文档内容回答故障码含义。
+
+【知识点】
+  1. Docx2txtLoader：加载 .docx 文档（故障代码.docx）
+  2. Redis 清理旧索引：用 FT.DROPINDEX 删除旧索引（try/except 容错）
+  3. RecursiveCharacterTextSplitter：chunk_size=500、chunk_overlap=50 切分文档
+  4. RedisVectorStore.from_documents：文档向量化并写入 Redis 向量库（HNSW 索引，768 维）
+  5. as_retriever(search_kwargs={"k": 3})：检索最相关的 3 个片段
+  6. PromptTemplate：提示词要求“仅依据提供文本回答，否则说抱歉”，防止模型幻觉
+  7. LCEL 组合：{"context": retriever, "question": RunnablePassthrough()} | prompt | llm
+  8. RunnablePassthrough：把输入原样传给 question 字段
+
+【应用】
+  这是最完整的 RAG 实战范例，覆盖知识库问答的所有环节；
+  “仅基于上下文回答”的提示词设计是抑制幻觉的关键技巧。
+
+【运行前提】
+  需启动 Ollama 并拉取 qwen3:8b 与 embeddinggemma-2:440m；需启动 Redis 监听 6380 端口；
+  需同目录准备“故障代码.docx”文件。
+"""
+
 import os
 import redis
 from langchain_core.runnables import RunnablePassthrough

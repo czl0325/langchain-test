@@ -1,3 +1,27 @@
+"""
+Demo：Command API —— 同时更新状态与跳转节点（多 Agent 路由）
+
+【功能】
+  演示用 Command 在一个节点里同时“更新状态 + 指定跳转目标”：
+  decision_agent 根据用户输入内容决定跳到 math_agent 或 translate_agent，
+  各子 Agent 用 Command 更新消息并 goto=END；用交互式循环演示路由。
+
+【知识点】
+  1. Command(update=..., goto=...)：节点返回值，同时更新状态并控制流程跳转
+  2. goto：指定下一个节点名或 END，实现编程式路由
+  3. update：状态更新字典，像普通节点返回值一样合并
+  4. decision_agent：读取最后一条消息做关键词判断，路由到不同 Agent
+  5. 多 Agent 模式：decision 作调度器，math/translate 作专职 Agent
+  6. MemorySaver + thread_id：保存会话状态，支持交互式多轮
+
+【应用】
+  Command 是构建“ supervisor（主管）多智能体”架构的关键，
+  让一个节点能动态决定把控制权交给谁，比静态条件边更灵活。
+
+【运行前提】
+  需安装 langgraph；无需连接模型；运行时输入含“数学/计算/翻译”的文本观察路由。
+"""
+
 from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Command
